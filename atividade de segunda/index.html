@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introdução ao Universo Beyblade Burst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Beyblade Burst</h1>
+    <p>O esporte dos piões de alta tecnologia!</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>O que é Beyblade?</h2>
+      <p>Beyblade é um jogo de batalha com piões especiais. Dois jogadores lançam seus Beyblades em uma arena e tentam fazer o rival parar, sair da arena ou se desmontar.</p>
+    </div>
+
+    <div class="card">
+      <h2>O que é Beyblade Burst?</h2>
+      <p>No Beyblade Burst, os piões podem se desmontar durante a batalha quando recebem impactos fortes. Isso deixa as lutas mais rápidas, emocionantes e imprevisíveis.</p>
+    </div>
+
+    <div class="card">
+      <h2>Os 4 Tipos de Estratégia</h2>
+      <p>Cada Beyblade tem um estilo diferente:</p>
+      <div class="grid-tipos">
+        <div class="tipo-item ataque">💥 Ataque<br><small>Bate forte e tenta derrubar o rival</small></div>
+        <div class="tipo-item defesa">🛡️ Defesa<br><small>Aguenta melhor os ataques</small></div>
+        <div class="tipo-item resistencia">⏳ Resistência<br><small>Gira por mais tempo</small></div>
+        <div class="tipo-item equilibrio">⚖️ Equilíbrio<br><small>Mistura de ataque, defesa e resistência</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Como ganhar uma batalha?</h2>
+      <p>Em Beyblade Burst, você vence quando consegue superar o rival de uma destas formas:</p>
+      <ul>
+        <li><strong>Burst Finish:</strong> quando o Beyblade rival se desmonta durante a batalha.</li>
+        <li><strong>Out Finish:</strong> quando você empurra o Beyblade rival para fora da arena.</li>
+        <li><strong>Spin Finish:</strong> quando o seu Beyblade gira por mais tempo que o do rival.</li>
+      </ul>
+      <p>Essas formas de vitória deixam a batalha mais emocionante e mostram qual Beyblade foi mais forte naquele round.</p>
+    </div>
+
+    <div class="card">
+      <h2>Como ganha pontos?</h2>
+      <p>Os pontos variam de acordo com o tipo de vitória:</p>
+      <ul>
+        <li><strong>Burst Finish:</strong> vale 2 pontos.</li>
+        <li><strong>Out Finish:</strong> vale 1 ponto.</li>
+        <li><strong>Spin Finish:</strong> vale 1 ponto.</li>
+      </ul>
+      <p>Normalmente, vence o torneio quem chegar primeiro a uma quantidade de pontos combinada, como 3 ou 5 pontos, dependendo das regras.</p>
+    </div>
+
+    <div class="card">
+      <h2>O Beyblade anti-horário</h2>
+      <img src="img/anti-horario.png" alt="Beyblade Luinor anti-horário" style="max-width: 220px; display: block; margin: 15px auto;">
+      <p>Alguns Beyblades giram no sentido anti-horário, ou seja, para a esquerda. Um exemplo famoso é o Luinor, que ficou conhecido por essa rotação diferente.</p>
+      <p>Na vida real, esse tipo de Beyblade foi feito para girar para a esquerda, então ele não muda de rotação sozinho. Para girar para a direita, seria necessário um lançador compatível ou uma versão com rotação dupla.</p>
+      <p>Esse tipo de rotação pode trazer vantagens em algumas batalhas, porque os impactos acontecem de um jeito diferente e podem até roubar energia do rival.</p>
+      <ul>
+        <li><strong>Giro para a esquerda:</strong> o Beyblade gira no sentido anti-horário.</li>
+        <li><strong>Compatibilidade:</strong> precisa de lançador certo para funcionar direito.</li>
+        <li><strong>Vantagem estratégica:</strong> pode surpreender Beyblades de rotação normal.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Estratégias da época</h2>
+      <p>Na época do Beyblade Burst, muitos jogadores montavam seus combos pensando em três objetivos principais: atacar, defender ou durar mais tempo na arena.</p>
+      <ul>
+        <li><strong>Ataque:</strong> usar Beyblades rápidas para tentar Burst Finish ou Out Finish.</li>
+        <li><strong>Defesa:</strong> montar combos mais estáveis para aguentar os golpes.</li>
+        <li><strong>Resistência:</strong> escolher peças que giram por mais tempo.</li>
+        <li><strong>Equilíbrio:</strong> misturar ataque, defesa e resistência em um só combo.</li>
+      </ul>
+      <p>O segredo era combinar bem as peças, porque um Beyblade forte sozinho nem sempre vence se a montagem não estiver equilibrada.</p>
+    </div>
+
+    <div class="card score-card">
+      <h2>🏆 Placar do Torneio</h2>
+      <div class="placar">
+        <div>VOCÊ: <span id="pontos-jogador">0</span></div>
+        <div>RIVAL: <span id="pontos-rival">0</span></div>
+      </div>
+      <button onclick="resetarPlacar()" class="btn-reset">Resetar Placar</button>
+    </div>
+
+    <div class="card">
+      <h2>Simulador de Batalha Real</h2>
+      <p>Escolha o seu Beyblade. O computador escolherá um rival aleatório para te enfrentar!</p>
+
+      <div class="seletor-box">
+        <label for="seletor-bey"><strong>Selecione seu Beyblade:</strong></label>
+        <select id="seletor-bey" onchange="atualizarLadoJogador()">
+          <option value="ataque">Victory Valkyrie (Ataque)</option>
+          <option value="defesa">Wild Wyvern (Defesa)</option>
+          <option value="resistencia">Rising Ragnaruk (Resistência)</option>
+          <option value="equilibrio">Storm Spriggan (Equilíbrio)</option>
+          <option value="anti-horario">Luinor (Anti-horário)</option>
+        </select>
+      </div>
+
+      <div class="arena-simulador">
+        <div class="arena-linha"></div>
+
+        <div class="lado-arena">
+          <small>VOCÊ</small>
+          <img id="img-jogador" src="img/ataque.png" alt="Seu Beyblade" class="bey-imagem">
+          <div id="nome-jogador" class="nome-bey">Victory Valkyrie</div>
+        </div>
+
+        <div class="lado-arena">
+          <small>RIVAL</small>
+          <img id="img-rival" src="img/defesa.png" alt="Beyblade Rival" class="bey-imagem">
+          <div id="nome-rival" class="nome-bey">Wild Wyvern</div>
+        </div>
+      </div>
+
+      <button class="btn-lançar" id="btn-action" onclick="lutar()">3, 2, 1... Let It Rip!</button>
+      <p id="resultado">Aguardando lançamento...</p>
+    </div>
+  </div>
+
+  <footer>
+    Guia Introdutório de Beyblade Burst - "Let it Rip!"
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

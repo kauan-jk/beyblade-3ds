@@ -1,0 +1,308 @@
+:root {
+  --primary: #ff4757;
+  --secondary: #1e90ff;
+  --dark: #2f3542;
+  --light: #f1f2f6;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 10px 0 0;
+  font-size: 1.2em;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 5px;
+  margin-top: 0;
+}
+
+.grid-tipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.tipo-item {
+  text-align: center;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.ataque { background-color: #ff4757; }
+.defesa { background-color: #2ed573; }
+.resistencia { background-color: #ffa502; }
+.equilibrio { background-color: #1e90ff; }
+
+.score-card {
+  text-align: center;
+  background: linear-gradient(to right, #ffe1e1, #e1f0ff);
+}
+
+.placar {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 10px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.seletor-box {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.seletor-box select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--dark);
+  font-size: 1em;
+}
+
+.arena-simulador {
+  position: relative;
+  width: min(420px, 90vw);
+  aspect-ratio: 1 / 1;
+  margin: 30px auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ffffff 0 10%, #e8edf3 10% 26%, #d1d8e0 26% 44%, #b2bec3 44% 62%, #2f3542 62% 64%, #1e272e 64% 100%);
+  border: 10px solid #2f3542;
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.25),
+    0 18px 35px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.arena-simulador::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+.arena-simulador::after {
+  content: "";
+  position: absolute;
+  inset: 42%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0 18%, rgba(30,144,255,0.55) 18% 40%, rgba(255,71,87,0.25) 40% 62%, rgba(0,0,0,0) 62%);
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+
+.arena-linha {
+  position: absolute;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.35), transparent);
+  z-index: 1;
+}
+
+.lado-arena {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lado-arena small {
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.bey-imagem {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  user-select: none;
+  margin: 8px 0;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.bey-imagem:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px rgba(255,255,255,0.5));
+}
+
+.nome-bey {
+  margin-top: 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(47, 53, 66, 0.85);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn-lançar {
+  display: block;
+  width: 220px;
+  margin: 20px auto;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-lançar:hover {
+  transform: scale(1.05);
+}
+
+.btn-lançar:disabled {
+  background-color: #747d8c;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-reset {
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-reset:hover {
+  opacity: 0.9;
+}
+
+#resultado {
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--dark);
+  min-height: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #747d8c;
+  font-size: 0.9em;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes battleLeft {
+  0% { transform: translateX(0) rotate(0deg) scale(1); }
+  40% { transform: translateX(18px) rotate(180deg) scale(1.06); }
+  70% { transform: translateX(8px) rotate(300deg) scale(1.03); }
+  100% { transform: translateX(0) rotate(360deg) scale(1); }
+}
+
+@keyframes battleRight {
+  0% { transform: translateX(0) rotate(0deg) scale(1); }
+  40% { transform: translateX(-18px) rotate(-180deg) scale(1.06); }
+  70% { transform: translateX(-8px) rotate(-300deg) scale(1.03); }
+  100% { transform: translateX(0) rotate(-360deg) scale(1); }
+}
+
+@keyframes hitShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.bey-imagem.battle-left {
+  animation: battleLeft 1.8s ease-in-out;
+}
+
+.bey-imagem.battle-right {
+  animation: battleRight 1.8s ease-in-out;
+}
+
+.arena-simulador.hit {
+  animation: hitShake 0.35s linear 4;
+}
+
+@media (max-width: 500px) {
+  .arena-simulador {
+    width: min(340px, 92vw);
+    padding: 16px;
+  }
+
+  .bey-imagem {
+    width: 90px;
+    height: 90px;
+  }
+
+  .nome-bey {
+    font-size: 0.72em;
+  }
+
+  .btn-lançar {
+    width: 100%;
+    max-width: 220px;
+  }
+}
